@@ -1,17 +1,21 @@
 name: Ansible Lint
 
-# Controls when the workflow will run
 on: [push, pull_request, workflow_dispatch]
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted]
 
-    # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v3
+
+      - name: Runner environment
+        run: |
+          id
+          hostname
+          uname -a
+          cat /etc/os-release || true
+          env | sort | sed -n '1,80p'
 
       - name: Lint Ansible Playbook
         uses: ansible/ansible-lint-action@v6.3.0
